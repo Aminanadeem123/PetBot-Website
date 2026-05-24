@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>PET BOT Plastic</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      background:#f4f7fb;
+      overflow-x:hidden;
+    }
+
+    /* HERO SECTION */
+
+    .hero{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      padding:80px 0;
+
+      background:
+      linear-gradient(rgba(255,255,255,0.92),
+      rgba(255,255,255,0.92)),
+
+      url('https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?q=80&w=2070&auto=format&fit=crop');
+
+      background-size:cover;
+      background-position:center;
+    }
+
+    /* TEXT */
+
+    .letter-spacing{
+      letter-spacing:3px;
+      font-size:14px;
+      text-transform:uppercase;
+    }
+
+    .hero-heading{
+      font-size:clamp(2.3rem,5vw,4.3rem);
+      line-height:1.2;
+      color:#111827;
+    }
+
+    .hero p{
+      color:#6b7280;
+    }
+
+    /* BUTTON */
+
+    .btn-primary{
+      background:linear-gradient(135deg,#0d6efd,#0046b3);
+      border:none;
+      transition:0.4s ease;
+      box-shadow:0 10px 25px rgba(13,110,253,0.25);
+    }
+
+    .btn-primary:hover{
+      transform:translateY(-4px);
+      background:linear-gradient(135deg,#0046b3,#0d6efd);
+      box-shadow:0 15px 35px rgba(13,110,253,0.35);
+    }
+
+    /* CARDS */
+
+    .info-card{
+      background:rgba(255,255,255,0.95);
+      border-radius:25px;
+      border:1px solid rgba(0,0,0,0.05);
+      transition:0.4s ease;
+    }
+
+    .info-card:hover{
+      transform:translateY(-10px);
+      box-shadow:0 20px 40px rgba(0,0,0,0.12) !important;
+    }
+
+    .info-card i{
+      transition:0.4s;
+    }
+
+    .info-card:hover i{
+      transform:scale(1.12);
+    }
+
+    .info-card h4{
+      color:#111827;
+      margin-bottom:12px;
+      font-size:22px;
+    }
+
+    .info-card p{
+      color:#6b7280;
+      font-size:15px;
+      line-height:1.7;
+    }
+
+    /* MODAL */
+
+    .modal-content{
+      border:none;
+      border-radius:25px;
+      overflow:hidden;
+    }
+
+    .about-image{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      min-height:450px;
+    }
+
+    .modal-body{
+      padding:0;
+    }
+
+    .about-content{
+      padding:40px;
+    }
+
+    .about-content h2{
+      color:#111827;
+      font-weight:700;
+    }
+
+    .about-content p{
+      color:#6b7280;
+      line-height:1.9;
+      margin-top:15px;
+    }
+
+    .feature-box{
+      background:#f8fafc;
+      padding:15px;
+      border-radius:15px;
+      margin-top:15px;
+    }
+    /* --- MODERN FOOTER STYLING --- */
+.main-footer {
+    background-color: #222630; /* Dark background jo navbar se match kare */
+    color: #d1d1d1;
+    padding: 60px 0 20px;
+    border-top: 4px solid #3498db; /* Blue accent line */
+}
+
+.footer-logo {
+    font-size: 24px;
+    font-weight: 800;
+    color: #ffffff;
+    margin-bottom: 20px;
+    display: block;
+    text-decoration: none;
+}
+
+.footer-logo:hover { color: #ffffff; }
+
+.footer-heading {
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 25px;
+    position: relative;
+}
+
+.footer-heading::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -8px;
+    width: 40px;
+    height: 2px;
+    background-color: #3498db;
+}
+
+.footer-links {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-links li {
+    margin-bottom: 12px;
+}
+
+.footer-links a {
+    color: #f4f6f8;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.footer-links a:hover {
+    color: #3498db;
+    padding-left: 5px;
+}
+
+.contact-info li {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+
+.contact-info i {
+    color: #3498db;
+    margin-right: 12px;
+    width: 20px;
+}
+
+.footer-bottom {
+    background-color: #111315;
+    padding: 20px 0;
+    margin-top: 50px;
+    border-top: 1px solid rgba(255,255,255,0.05);
+}
+
+  </style>
+
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg">
+  <div class="container-fluid">
+
+    <!-- LOGO -->
+    <a class="navbar-brand d-flex align-items-center" href="index.html" style="font-family: 'Segoe UI', Roboto, sans-serif;">
+
+      <svg width="48" height="48" viewBox="0 0 100 100" style="margin-right: 12px; transform: rotate(-10deg);">
+        <path d="M50,35 C55,35 60,42 60,48 C60,54 55,58 50,58 C45,58 40,54 40,48 C40,42 45,35 50,35 Z" fill="#1b75bc" opacity="0.15"/>
+        <path d="M50,38 C53,38 56,43 56,48 C56,53 53,56 50,56 C47,56 44,53 44,48 C44,43 47,38 50,38 Z" fill="#1D9A9C"/>
+
+        <path d="M28,35 C22,46 22,60 32,70 C42,80 58,82 70,74 C62,78 48,76 40,68 C32,60 32,48 38,38" fill="none" stroke="#23b574" stroke-width="7" stroke-linecap="round"/>
+        <path d="M24,36 L30,30 L36,36 L34,48 L26,48 Z" fill="#23b574"/>
+        <path d="M28,30 L32,30 L32,27 L28,27 Z" fill="#1b75bc"/>
+        <polygon points="20,42 24,34 28,42" fill="#197b4d"/>
+
+        <path d="M72,65 C78,54 78,40 68,30 C58,20 42,18 30,26 C38,22 52,24 60,32 C68,40 68,52 62,62" fill="none" stroke="#66c0ec" stroke-width="7" stroke-linecap="round"/>
+        <path d="M76,64 L70,70 L64,64 L66,52 L74,52 Z" fill="#66c0ec"/>
+        <path d="M72,70 L68,70 L68,73 L72,73 Z" fill="#23b574"/>
+        <polygon points="80,58 76,66 72,58" fill="#2b82ad"/>
+      </svg>
+
+      <div class="d-flex flex-column" style="line-height: 1.1;">
+        <span style="font-size: 28px; font-weight: 800; color: #000000; letter-spacing: -0.5px;">
+          PET<span style="color: #2b82ad; font-weight: 700;">Bot</span>
+        </span>
+
+        <span style="font-size: 9px; font-weight: 700; color: #1a1a1a; letter-spacing: 0.8px; text-transform: uppercase; margin-top: 2px;">
+          Bottle Manufacturing
+        </span>
+
+        <span style="font-size: 6.5px; font-weight: 600; color: #2b82ad; letter-spacing: 0.4px; text-transform: uppercase;">
+          Precision Packaging Solutions
+        </span>
+      </div>
+
+    </a>
+
+    <!-- TOGGLER -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#petbotMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- NAVBAR MENU -->
+    <div class="collapse navbar-collapse" id="petbotMenu">
+
+      <ul class="navbar-nav ms-auto align-items-center">
+
+        <!-- HOME -->
+        <li class="nav-item">
+          <a class="nav-link" href="index.html">Home</a>
+        </li>
+
+        <!-- PRODUCTS DROPDOWN -->
+        <li class="nav-item dropdown dropdown-custom">
+
+          <a class="nav-link dropdown-toggle" href="#" id="navbarDrop" role="button" data-bs-toggle="dropdown">
+            Products
+          </a>
+
+          <ul class="dropdown-menu">
+
+            <li>
+              <a class="dropdown-item" href="bottle page/bottles.html">Bottles</a>
+            </li>
+
+            <li>
+              <a class="dropdown-item" href="bottle page/pharma page/pharma.html">Pharma Products</a>
+            </li>
+
+            <li>
+              <a class="dropdown-item" href="pesticides page/pesticide.html">Pesticide Products</a>
+            </li>
+
+          </ul>
+
+        </li>
+
+        <!-- GALLERY -->
+        <li class="nav-item">
+          <a class="nav-link" href="gallery.html">Gallery</a>
+        </li>
+
+        <!-- FEEDBACK -->
+        <li class="nav-item">
+          <a class="nav-link" href="feedback.html">Feedback</a>
+        </li>
+
+        <!-- ABOUT -->
+        <li class="nav-item">
+          <a class="nav-link" href="about.html">About Us</a>
+        </li>
+
+        <!-- SITEMAP -->
+        <li class="nav-item">
+          <a class="nav-link" href="sitemap.html">Sitemap</a>
+        </li>
+
+        <!-- CONTACT -->
+        <li class="nav-item">
+          <a class="nav-link" href="contact.html">Contact Us</a>
+        </li>
+
+        <!-- ICONS -->
+        <li class="nav-item">
+          <a class="nav-link nav-icons" href="#">
+            <i class="fas fa-search"></i>
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link nav-icons" href="#">
+            <i class="fas fa-user"></i>
+          </a>
+        </li>
+
+      </ul>
+
+    </div>
+
+  </div>
+</nav>
+
+
+<!-- HERO SECTION -->
+
+<section class="hero py-5">
+
+  <div class="container">
+
+    <div class="row align-items-center g-5">
+
+      <!-- LEFT CONTENT -->
+
+      <div class="col-lg-6 text-center text-lg-start">
+
+        <span class="text-primary fw-bold letter-spacing">
+
+          ABOUT US
+
+        </span>
+
+        <h1 class="fw-bold mt-3 hero-heading">
+
+          Shaping a Better Tomorrow with
+
+          <span class="text-primary">
+
+            Quality Plastic Solutions
+
+          </span>
+
+        </h1>
+
+        <p class="mt-4 fs-5 lh-lg">
+
+          PET BOT Plastic is a trusted manufacturer of premium PET bottles
+          and packaging solutions. We provide innovative, durable, and
+          eco-friendly products for modern industries.
+
+        </p>
+
+        <!-- BUTTON -->
+
+        <button
+          class="btn btn-primary btn-lg px-4 py-3 rounded-4 mt-3 w-100 w-lg-auto"
+          data-bs-toggle="modal"
+          data-bs-target="#aboutModal">
+
+          Learn More About Us
+
+        </button>
+
+      </div>
+
+
+
+      <!-- RIGHT SIDE CARDS -->
+
+      <div class="col-lg-6">
+
+        <div class="row g-4">
+
+          <!-- CARD 1 -->
+
+          <div class="col-md-6">
+
+            <div class="info-card h-100 text-center p-4 shadow-sm">
+
+              <i class="fa-solid fa-industry fa-3x text-primary mb-3"></i>
+
+              <h4 class="fw-bold">
+                Modern Factory
+              </h4>
+
+              <p>
+                Advanced manufacturing systems for precision production.
+              </p>
+
+            </div>
+
+          </div>
+
+          <!-- CARD 2 -->
+
+          <div class="col-md-6">
+
+            <div class="info-card h-100 text-center p-4 shadow-sm">
+
+              <i class="fa-solid fa-recycle fa-3x text-success mb-3"></i>
+
+              <h4 class="fw-bold">
+                Eco Friendly
+              </h4>
+
+              <p>
+                Sustainable and 100% recyclable plastic solutions.
+              </p>
+
+            </div>
+
+          </div>
+
+          <!-- CARD 3 -->
+
+          <div class="col-md-6">
+
+            <div class="info-card h-100 text-center p-4 shadow-sm">
+
+              <i class="fa-solid fa-users fa-3x text-primary mb-3"></i>
+
+              <h4 class="fw-bold">
+                Trusted Clients
+              </h4>
+
+              <p>
+                Serving hundreds of satisfied customers worldwide.
+              </p>
+
+            </div>
+
+          </div>
+
+          <!-- CARD 4 -->
+
+          <div class="col-md-6">
+
+            <div class="info-card h-100 text-center p-4 shadow-sm">
+
+              <i class="fa-solid fa-award fa-3x text-success mb-3"></i>
+
+              <h4 class="fw-bold">
+                Certified Quality
+              </h4>
+
+              <p>
+                International quality standards maintained in production.
+              </p>
+
+            </div>
+
+          </div>
+
+          <!-- CARD 5 -->
+
+          <div class="col-md-6">
+
+            <div class="info-card h-100 text-center p-4 shadow-sm">
+
+              <i class="fa-solid fa-truck fa-3x text-primary mb-3"></i>
+
+              <h4 class="fw-bold">
+                Fast Delivery
+              </h4>
+
+              <p>
+                Reliable and timely product delivery for all customers.
+              </p>
+
+            </div>
+
+          </div>
+
+          <!-- CARD 6 -->
+
+          <div class="col-md-6">
+
+            <div class="info-card h-100 text-center p-4 shadow-sm">
+
+              <i class="fa-solid fa-headset fa-3x text-success mb-3"></i>
+
+              <h4 class="fw-bold">
+                24/7 Support
+              </h4>
+
+              <p>
+                Dedicated customer support for better communication.
+              </p>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+
+
+<!-- ABOUT MODAL -->
+
+<div class="modal fade" id="aboutModal" tabindex="-1">
+
+  <div class="modal-dialog modal-xl modal-dialog-centered">
+
+    <div class="modal-content">
+
+      <div class="modal-body">
+
+        <div class="row g-0">
+
+          <!-- IMAGE -->
+
+          <div class="col-lg-6">
+
+            <img
+            src="about.png"
+            class="about-image"
+            alt="Factory">
+
+          </div>
+
+          <!-- CONTENT -->
+
+          <div class="col-lg-6">
+
+            <div class="about-content">
+
+              <h2>
+                About PET BOT Plastic
+              </h2>
+
+              <p>
+
+                PET BOT Plastic is a leading manufacturer of premium-quality
+                PET bottles and packaging solutions designed for modern
+                industries. Our company focuses on innovation, durability,
+                and eco-friendly production methods to deliver the highest
+                quality products.
+
+              </p>
+
+              <p>
+
+                With advanced machinery, experienced professionals, and
+                international quality standards, we provide packaging
+                solutions trusted by beverage, cosmetic, pharmaceutical,
+                and food industries.
+
+              </p>
+
+              <div class="feature-box">
+
+                <h5 class="fw-bold">
+                  <i class="fa-solid fa-check text-success me-2"></i>
+                  High Quality Manufacturing
+                </h5>
+
+              </div>
+
+              <div class="feature-box">
+
+                <h5 class="fw-bold">
+                  <i class="fa-solid fa-check text-success me-2"></i>
+                  Eco-Friendly Materials
+                </h5>
+
+              </div>
+
+              <div class="feature-box">
+
+                <h5 class="fw-bold">
+                  <i class="fa-solid fa-check text-success me-2"></i>
+                  Fast & Reliable Delivery
+                </h5>
+
+              </div>
+
+              <button
+                class="btn btn-primary mt-4 px-4 py-3 rounded-4"
+                data-bs-dismiss="modal">
+
+                Close
+
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+<footer class="main-footer">
+    <div class="container">
+        <div class="row">
+            <!-- Column 1: Logo & About -->
+            <div class="col-lg-4 col-md-6 mb-4 mb-lg-0">
+                <a class="navbar-brand d-flex align-items-center" href="#" style="font-family: 'Segoe UI', Roboto, sans-serif;">
+  <svg width="48" height="48" viewBox="0 0 100 100" style="margin-right: 12px; transform: rotate(-10deg);">
+    <path d="M50,35 C55,35 60,42 60,48 C60,54 55,58 50,58 C45,58 40,54 40,48 C40,42 45,35 50,35 Z" fill="#1b75bc" opacity="0.15"/>
+    <path d="M50,38 C53,38 56,43 56,48 C56,53 53,56 50,56 C47,56 44,53 44,48 C44,43 47,38 50,38 Z" fill="#1D9A9C"/>
+    
+    <path d="M28,35 C22,46 22,60 32,70 C42,80 58,82 70,74 C62,78 48,76 40,68 C32,60 32,48 38,38" fill="none" stroke="#23b574" stroke-width="7" stroke-linecap="round"/>
+    <path d="M24,36 L30,30 L36,36 L34,48 L26,48 Z" fill="#23b574"/>
+    <path d="M28,30 L32,30 L32,27 L28,27 Z" fill="#1b75bc"/>
+    <polygon points="20,42 24,34 28,42" fill="#197b4d"/>
+
+    <path d="M72,65 C78,54 78,40 68,30 C58,20 42,18 30,26 C38,22 52,24 60,32 C68,40 68,52 62,62" fill="none" stroke="#66c0ec" stroke-width="7" stroke-linecap="round"/>
+    <path d="M76,64 L70,70 L64,64 L66,52 L74,52 Z" fill="#66c0ec"/>
+    <path d="M72,70 L68,70 L68,73 L72,73 Z" fill="#23b574"/>
+    <polygon points="80,58 76,66 72,58" fill="#2b82ad"/>
+  </svg>
+  
+  <div class="d-flex flex-column" style="line-height: 1.1;">
+    <span style="font-size: 28px; font-weight: 800; color: #000000; letter-spacing: -0.5px;">PET<span style="color: #2b82ad; font-weight: 700;">Bot</span></span>
+    <span style="font-size: 9px; font-weight: 700; color: #1a1a1a; letter-spacing: 0.8px; text-transform: uppercase; margin-top: 2px;">Bottle Manufacturing</span>
+    <span style="font-size: 6.5px; font-weight: 600; color: #2b82ad; letter-spacing: 0.4px; text-transform: uppercase;">Precision Packaging Solutions</span>
+  </div>
+</a>
+                <p class="small">
+                    PETBot Plastics is a leading manufacturer of high-quality PET, PP, and PC bottles. 
+                    We are dedicated to providing sustainable packaging solutions with precision 
+                    and global trust.
+                </p>
+                <div class="social-icons mt-4">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+
+            <!-- Column 2: Quick Links -->
+            <div class="col-lg-2 col-md-6 mb-4 mb-lg-0">
+                <h5 class="footer-heading">Quick Links</h5>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="#">Products</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <!-- Column 3: Products -->
+            <div class="col-lg-3 col-md-6 mb-4 mb-lg-0">
+                <h5 class="footer-heading">Our Products</h5>
+                <ul class="footer-links">
+                    <li><a href="#">Mineral Water Bottles</a></li>
+                    <li><a href="#">Pharma Containers</a></li>
+                    <li><a href="#">Edible Oil Jars</a></li>
+                    <li><a href="#">Personal Care Packaging</a></li>
+                    <li><a href="#">Custom PET Designs</a></li>
+                </ul>
+            </div>
+
+            <!-- Column 4: Contact Info -->
+            <div class="col-lg-3 col-md-6">
+                <h5 class="footer-heading">Contact Us</h5>
+                <ul class="contact-info list-unstyled">
+                    <li>
+                        <i class="fas fa-map-marker-alt"></i>
+                        Plot 123, Industrial Area, Karachi, Pakistan
+                    </li>
+                    <li>
+                        <i class="fas fa-phone"></i>
+                        +92 21 34567890
+                    </li>
+                    <li>
+                        <i class="fas fa-envelope"></i>
+                        info@petbotplastics.com
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Copyright Section -->
+    <div class="footer-bottom">
+        <div class="container text-center">
+            <p class="mb-0 small">© 2026 PETBot Plastics Industry. All Rights Reserved. | Designed by You</p>
+        </div>
+    </div>
+</footer>
+
+
+
+<!-- Bootstrap JS -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

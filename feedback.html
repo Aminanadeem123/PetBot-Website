@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PET BOT - Feedback</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+
+  <style>
+    body {
+      background: linear-gradient(to right, #eef7ff, #dff4ff);
+      font-family: 'Segoe UI', Roboto, sans-serif;
+    }
+
+    /* Navbar Basic Setup */
+    .navbar {
+      background: white;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+    .nav-link {
+      font-weight: 600;
+      color: #333 !important;
+    }
+    .nav-link:hover {
+      color: #0d6efd !important;
+    }
+
+    .feedback-section {
+      min-height: calc(100vh - 80px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 50px 15px;
+    }
+
+    .feedback-card {
+      background: #fff;
+      border-radius: 25px;
+      overflow: hidden;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    }
+
+    .left-side {
+      background: linear-gradient(135deg, #0d6efd, #00b4d8);
+      color: white;
+      padding: 40px;
+    }
+
+    .left-side h1 {
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    .left-side p {
+      margin-top: 20px;
+      line-height: 1.8;
+      font-size: 15px;
+    }
+
+    .company-img {
+      width: 100%;
+      border-radius: 20px;
+      margin-top: 25px;
+      border: 4px solid rgba(255,255,255,0.4);
+    }
+
+    .info-box {
+      background: rgba(255,255,255,0.15);
+      padding: 15px;
+      border-radius: 15px;
+      margin-top: 20px;
+    }
+
+    .info-box i {
+      font-size: 22px;
+      margin-right: 10px;
+    }
+
+    .right-side {
+      padding: 40px;
+    }
+
+    .form-control,
+    .form-select {
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .btn-feedback {
+      background: #0d6efd;
+      color: white;
+      border-radius: 12px;
+      padding: 12px;
+      font-weight: bold;
+      transition: 0.3s;
+      border: none;
+    }
+
+    .btn-feedback:hover {
+      background: #084298;
+      color: white;
+    }
+
+    /* Interactive Stars Component */
+    .stars i {
+      color: #ccc;
+      font-size: 26px;
+      margin-right: 5px;
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+    .stars i.active {
+      color: gold;
+    }
+
+    .review-box {
+      margin-top: 25px;
+      background: #f8fbff;
+      padding: 15px;
+      border-radius: 15px;
+      border-left: 5px solid #0d6efd;
+    }
+
+    .review-box h6 {
+      margin-bottom: 5px;
+      color: #0d6efd;
+    }
+
+    /* --- MODERN FOOTER STYLING --- */
+    .main-footer {
+      background-color: #222630;
+      color: #d1d1d1;
+      padding: 60px 0 0px;
+      border-top: 4px solid #3498db;
+    }
+
+    .footer-heading {
+      color: #ffffff;
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 25px;
+      position: relative;
+    }
+
+    .footer-heading::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -8px;
+      width: 40px;
+      height: 2px;
+      background-color: #3498db;
+    }
+
+    .footer-links {
+      list-style: none;
+      padding: 0;
+    }
+
+    .footer-links li {
+      margin-bottom: 12px;
+    }
+
+    .footer-links a {
+      color: #adb5bd;
+      text-decoration: none;
+      font-size: 14px;
+      transition: 0.3s;
+    }
+
+    .footer-links a:hover {
+      color: #3498db;
+      padding-left: 5px;
+    }
+
+    .contact-info li {
+      display: flex;
+      align-items: center;
+      margin-bottom: 15px;
+      font-size: 14px;
+    }
+
+    .contact-info i {
+      color: #3498db;
+      margin-right: 12px;
+      width: 20px;
+    }
+
+    .social-icons a {
+      width: 35px;
+      height: 35px;
+      background: rgba(255,255,255,0.05);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      color: white;
+      margin-right: 10px;
+      transition: 0.3s;
+      text-decoration: none;
+    }
+
+    .social-icons a:hover {
+      background: #3498db;
+      transform: translateY(-3px);
+    }
+
+    .footer-bottom {
+      background-color: #111315;
+      padding: 20px 0;
+      margin-top: 50px;
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+    @media(max-width:768px){
+      .left-side{
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg py-3">
+  <div class="container-fluid">
+    <a class="navbar-brand d-flex align-items-center" href="index.html">
+      <svg width="45" height="45" viewBox="0 0 100 100" style="margin-right: 12px; transform: rotate(-10deg);">
+        <path d="M50,35 C55,35 60,42 60,48 C60,54 55,58 50,58 C45,58 40,54 40,48 C40,42 45,35 50,35 Z" fill="#1b75bc" opacity="0.15"/>
+        <path d="M50,38 C53,38 56,43 56,48 C56,53 53,56 50,56 C47,56 44,53 44,48 C44,43 47,38 50,38 Z" fill="#1D9A9C"/>
+        <path d="M28,35 C22,46 22,60 32,70 C42,80 58,82 70,74 C62,78 48,76 40,68 C32,60 32,48 38,38" fill="none" stroke="#23b574" stroke-width="7" stroke-linecap="round"/>
+        <path d="M24,36 L30,30 L36,36 L34,48 L26,48 Z" fill="#23b574"/>
+      </svg>
+      <div class="d-flex flex-column" style="line-height: 1.1;">
+        <span style="font-size: 26px; font-weight: 800; color: #000000; letter-spacing: -0.5px;">PET<span style="color: #2b82ad; font-weight: 700;">Bot</span></span>
+        <span style="font-size: 9px; font-weight: 700; color: #1a1a1a; letter-spacing: 0.8px; text-transform: uppercase;">Bottle Manufacturing</span>
+      </div>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#petbotMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="petbotMenu">
+      <ul class="navbar-nav ms-auto align-items-center">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Products</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="bottle page/bottles.html">Bottles</a></li>
+            <li><a class="dropdown-item" href="bottle page/pharma page/pharma.html">Pharma Products</a></li>
+            <li><a class="dropdown-item" href="pesticides page/pesticide.html">Pesticide Products</a></li>
+          </ul>
+        </li>
+        <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+        <li class="nav-item"><a class="nav-link active text-primary" href="feedback.html">Feedback</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+        <li class="nav-item"><a class="nav-link" href="sitemap.html">Sitemap</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact Us</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<section class="feedback-section">
+  <div class="container">
+    <div class="row feedback-card">
+
+      <div class="col-md-5 left-side d-flex flex-column justify-content-between">
+        <div>
+          <h1>PET BOT</h1>
+          <h4 class="mt-3">
+            <i class="fa-solid fa-comments"></i> Customer Feedback
+          </h4>
+          <p>
+            Your feedback helps PET BOT improve quality, packaging, and customer service. We manufacture premium plastic bottles, jars, cups, and oil containers with modern technology.
+          </p>
+        </div>
+        
+        <img src="https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?q=80&w=1200&auto=format&fit=crop" alt="PET BOT Company" class="company-img">
+
+        <div class="info-box">
+          <h5><i class="fa-solid fa-award"></i> Why Choose PET BOT?</h5>
+          <p class="mb-0 small">
+            ✔ High Quality Plastic Products <br>
+            ✔ Modern Manufacturing System <br>
+            ✔ Trusted by Hundreds of Customers <br>
+            ✔ Fast Delivery & Premium Packaging
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-7 right-side">
+        <h2 class="mb-4 text-primary">
+          <i class="fa-solid fa-paper-plane"></i> Feedback Form
+        </h2>
+
+        <form id="feedbackForm">
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Full Name</label>
+            <input type="text" id="custName" class="form-control" placeholder="Enter your full name" required>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Email Address</label>
+            <input type="email" id="custEmail" class="form-control" placeholder="Enter your email" required>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Select Product</label>
+            <select class="form-select" id="productSelect">
+              <option>Plastic Bottle</option>
+              <option>Plastic Jar</option>
+              <option>Cooking Oil Bottle</option>
+              <option>Plastic Cup</option>
+              <option>Other Product</option>
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label fw-semibold d-block">Rate Our Service</label>
+            <div class="stars" id="starContainer">
+              <i class="fa-solid fa-star active" data-value="1"></i>
+              <i class="fa-solid fa-star active" data-value="2"></i>
+              <i class="fa-solid fa-star active" data-value="3"></i>
+              <i class="fa-solid fa-star active" data-value="4"></i>
+              <i class="fa-solid fa-star" data-value="5"></i>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Your Feedback</label>
+            <textarea class="form-control" id="feedbackMsg" rows="4" placeholder="Write your valuable feedback here..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-feedback w-100 text-uppercase">
+            Submit Feedback
+          </button>
+        </form>
+
+        <div class="review-box">
+          <h6><i class="fa-solid fa-user"></i> Recent Corporate Review</h6>
+          <p class="mb-0 italic" id="previewText">
+            “Excellent quality plastic bottles and amazing customer service. PET BOT products are durable and perfectly designed.”
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer class="main-footer">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-4 col-md-6 mb-4 mb-lg-0">
+        <div class="d-flex align-items-center mb-3">
+          <svg width="40" height="40" viewBox="0 0 100 100" style="margin-right: 12px; transform: rotate(-10deg);">
+            <path d="M50,35 C55,35 60,42 60,48 C60,54 55,58 50,58 C45,58 40,54 40,48 C40,42 45,35 50,35 Z" fill="#ffffff" opacity="0.15"/>
+            <path d="M50,38 C53,38 56,43 56,48 C56,53 53,56 50,56 C47,56 44,53 44,48 C44,43 47,38 50,38 Z" fill="#3498db"/>
+            <path d="M28,35 C22,46 22,60 32,70 C42,80 58,82 70,74 C62,78 48,76 40,68 C32,60 32,48 38,38" fill="none" stroke="#23b574" stroke-width="7" stroke-linecap="round"/>
+          </svg>
+          <div class="d-flex flex-column" style="line-height: 1.1;">
+            <span style="font-size: 22px; font-weight: 800; color: #ffffff; letter-spacing: -0.5px;">PET<span style="color: #3498db; font-weight: 700;">Bot</span></span>
+            <span style="font-size: 8px; font-weight: 700; color: #adb5bd; letter-spacing: 0.8px; text-transform: uppercase;">Bottle Manufacturing</span>
+          </div>
+        </div>
+        <p class="small text-muted">
+          PETBot Plastics is a leading manufacturer of high-quality PET, PP, and PC bottles. We are dedicated to providing sustainable packaging solutions.
+        </p>
+        <div class="social-icons mt-3">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+
+      <div class="col-lg-2 col-md-6 mb-4 mb-lg-0">
+        <h5 class="footer-heading">Quick Links</h5>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="#">Products</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <div class="col-lg-3 col-md-6 mb-4 mb-lg-0">
+        <h5 class="footer-heading">Our Products</h5>
+        <ul class="footer-links">
+          <li><a href="#">Mineral Water Bottles</a></li>
+          <li><a href="#">Pharma Containers</a></li>
+          <li><a href="#">Edible Oil Jars</a></li>
+          <li><a href="#">Personal Care Packaging</a></li>
+        </ul>
+      </div>
+
+      <div class="col-lg-3 col-md-6">
+        <h5 class="footer-heading">Contact Us</h5>
+        <ul class="contact-info list-unstyled">
+          <li><i class="fas fa-map-marker-alt"></i> Plot 123, Industrial Area, Karachi, Pakistan</li>
+          <li><i class="fas fa-phone"></i> +92 21 34567890</li>
+          <li><i class="fas fa-envelope"></i> info@petbotplastics.com</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="container text-center">
+      <p class="mb-0 small text-muted">© 2026 PETBot Plastics Industry. All Rights Reserved. | Designed by You</p>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  
+  // 1. Interactive Star Rating Functional Logic
+  const stars = document.querySelectorAll("#starContainer i");
+  let chosenRating = 4; // Default starting tier
+
+  stars.forEach(star => {
+    star.addEventListener("click", function () {
+      chosenRating = parseInt(this.getAttribute("data-value"));
+      
+      stars.forEach(s => {
+        if (parseInt(s.getAttribute("data-value")) <= chosenRating) {
+          s.classList.add("active", "fa-solid");
+          s.classList.remove("fa-regular");
+        } else {
+          s.classList.remove("active", "fa-solid");
+          s.classList.add("fa-regular");
+        }
+      });
+    });
+  });
+
+  // 2. Form Submit Validation and Alert Trigger System
+  const feedbackForm = document.getElementById("feedbackForm");
+  
+  if (feedbackForm) {
+    feedbackForm.addEventListener("submit", function (e) {
+      e.preventDefault(); // Browser refresh block karne ke liye
+      
+      const name = document.getElementById("custName").value.trim();
+      const product = document.getElementById("productSelect").value;
+      const message = document.getElementById("feedbackMsg").value.trim();
+
+      // Form validation check
+      if(name === "" || message === "") {
+        alert("⚠️ Please fill out all required validation blocks.");
+        return;
+      }
+
+      // Dialog Box Popup Alert Trigger
+      alert(`🚀 Feedback Received!\n\nThank you, ${name}, for grading our ${product} packaging line at a ${chosenRating}-star level. Your input has been safely sent to PETBot's quality review team.`);
+      
+      // Live panel preview update
+      document.getElementById("previewText").innerText = `“${message}” — Evaluated by ${name}`;
+      
+      // Reset Form UI
+      feedbackForm.reset();
+      
+      // Stars reset to default
+      chosenRating = 4;
+      stars.forEach(s => {
+        if (parseInt(s.getAttribute("data-value")) <= 4) {
+          s.classList.add("active", "fa-solid");
+          s.classList.remove("fa-regular");
+        } else {
+          s.classList.remove("active", "fa-solid");
+          s.classList.add("fa-regular");
+        }
+      });
+    });
+  }
+});
+</script>
+</body>
+</html>
